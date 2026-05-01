@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTN FRVT — Ingeniería con Impacto Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #00183D;
+  --navy2:   #001230;
+  --blue:    #163ABA;
+  --blue2:   #1E4FD8;
+  --cyan:    #0096C7;
+  --green:   #00967A;
+  --purple:  #6A1B9A;
+  --gray:    #757575;
+  --white:   #FFFFFF;
+  --off:     #EEF2FF;
+  --text-d:  rgba(255,255,255,0.55);
+  --g: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--g);
+  height: 68px;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* UTN snowflake-style mark */
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.logo-divider {
+  width: 1px;
+  height: 34px;
+  background: rgba(255,255,255,0.2);
+}
+
+.logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.logo-text strong {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--white);
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.8);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 1rem;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--white); border-bottom-color: var(--blue2); }
+nav a .arr { font-size: 0.6rem; opacity: 0.5; }
+
+.nav-cta {
+  flex-shrink: 0;
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: var(--blue2); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 68px;
+}
+
+/* Photo panels — simulated with engineering-themed gradients */
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 68px);
+}
+
+.panel-civil {
+  background:
+    linear-gradient(160deg, rgba(0,24,61,0.82) 0%, rgba(0,24,61,0.3) 60%, transparent 100%),
+    linear-gradient(135deg, #1a3a6b 0%, #0a1f3d 40%, #0d2a55 100%);
+}
+
+.panel-electro {
+  background:
+    linear-gradient(160deg, rgba(0,24,61,0.7) 0%, rgba(0,24,61,0.2) 50%, transparent 100%),
+    linear-gradient(135deg, #0f2d5a 0%, #162857 50%, #1a3370 100%);
+}
+
+.panel-sistemas {
+  background:
+    linear-gradient(160deg, rgba(0,24,61,0.88) 0%, rgba(0,24,61,0.4) 60%, transparent 100%),
+    linear-gradient(135deg, #0a1e4a 0%, #0e2260 50%, #111d4a 100%);
+}
+
+/* Diagonal dividers between panels */
+.hero-panel::after {
+  content: '';
+  position: absolute;
+  top: 0; right: -30px;
+  width: 60px; height: 100%;
+  background: var(--navy);
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+  z-index: 2;
+}
+.hero-panel:last-child::after { display: none; }
+
+/* Simulated photo layers */
+.panel-civil::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(22,58,186,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 30% 60%, rgba(0,150,199,0.1) 0%, transparent 70%);
+}
+
+.panel-electro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(0,150,122,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 70% 70%, rgba(22,58,186,0.1) 0%, transparent 70%);
+}
+
+.panel-sistemas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 40% 40%, rgba(106,27,154,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 70% 60%, rgba(22,58,186,0.15) 0%, transparent 70%);
+}
+
+/* Fake "engineering photo" silhouettes via SVG paths */
+.panel-illus {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+}
+
+.panel-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 2rem 2rem 2.5rem;
+  background: linear-gradient(0deg, rgba(0,24,61,0.95) 0%, transparent 100%);
+  z-index: 3;
+}
+
+.panel-icon {
+  width: 44px; height: 44px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  font-size: 1.3rem;
+}
+.icon-civil { background: rgba(22,58,186,0.3); }
+.icon-electro { background: rgba(0,150,122,0.3); }
+.icon-sis { background: rgba(106,27,154,0.3); }
+
+.panel-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.panel-desc {
+  font-size: 0.82rem;
+  color: var(--text-d);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blue2);
+  transition: gap 0.2s;
+}
+.panel-link:hover { gap: 10px; }
+
+/* Hero overlay — left side big title */
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: var(--g);
+  z-index: 10;
+  max-width: 480px;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue2);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: var(--blue2);
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3.2rem, 6.5vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+}
+
+.hero-title .accent {
+  color: var(--blue2);
+  display: block;
+}
+
+.hero-body {
+  font-size: 0.95rem;
+  color: var(--text-d);
+  line-height: 1.65;
+  max-width: 340px;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  pointer-events: all;
+}
+
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 2px;
+  border: 2px solid var(--blue);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-blue:hover { background: var(--blue2); border-color: var(--blue2); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 2px;
+  border: 2px solid rgba(255,255,255,0.25);
+  transition: border-color 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.7); }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem; left: var(--g);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+.scroll-chevron {
+  width: 22px; height: 22px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ── QUICK ACCESS STRIP ── */
+.quick-strip {
+  background: var(--white);
+  border-bottom: 1px solid #e8edf5;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 1.75rem 1rem;
+  border-right: 1px solid #e8edf5;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--navy);
+  transition: background 0.2s, color 0.2s;
+  text-align: center;
+}
+.quick-item:last-child { border-right: none; }
+.quick-item:hover { background: var(--off); color: var(--blue); }
+
+.quick-icon {
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.quick-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--blue);
+}
+
+.quick-sub {
+  font-size: 0.72rem;
+  color: var(--gray);
+  line-height: 1.4;
+}
+
+/* ── PROJECTS ── */
+.projects-section {
+  padding: 5rem var(--g);
+  background: var(--white);
+}
+
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 24px; height: 2px;
+  background: var(--blue);
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.section-sub {
+  font-size: 0.95rem;
+  color: var(--gray);
+  max-width: 500px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.projects-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2px;
+  background: #dde3f0;
+}
+
+.project-intro {
+  background: var(--navy);
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-intro h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.project-intro p {
+  font-size: 0.88rem;
+  color: var(--text-d);
+  line-height: 1.65;
+  font-weight: 300;
+  flex: 1;
+  margin-bottom: 2rem;
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue2);
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+.see-all:hover { gap: 14px; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: #dde3f0;
+}
+
+.proj-card {
+  background: var(--white);
+  padding: 2rem 1.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+.proj-card:hover { background: var(--off); }
+
+.proj-img {
+  width: 100%;
+  height: 160px;
+  margin-bottom: 1.25rem;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.proj-img-drone {
+  background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 40%, #0f2040 100%);
+}
+.proj-img-mec {
+  background: linear-gradient(135deg, #0d2010 0%, #1a4025 40%, #0a2818 100%);
+}
+.proj-img-ai {
+  background: linear-gradient(135deg, #1a0828 0%, #3a1060 40%, #1a0630 100%);
+}
+
+/* SVG illustrations inside project cards */
+.proj-svg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proj-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: rgba(255,255,255,0.12);
+  padding: 4px 10px;
+  margin: 0.75rem;
+  align-self: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.proj-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.proj-desc {
+  font-size: 0.82rem;
+  color: var(--gray);
+  line-height: 1.55;
+}
+
+/* ── NEWS + SIDEBAR ── */
+.news-wrap {
+  background: #f5f7fc;
+  padding: 5rem var(--g);
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.news-list { display: flex; flex-direction: column; gap: 0; }
+
+.news-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #dde3f0;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s;
+}
+.news-item:first-child { border-top: 1px solid #dde3f0; }
+.news-item:hover .news-item-title { color: var(--blue); }
+
+.news-thumb {
+  width: 90px; height: 68px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.thumb-1 { background: linear-gradient(135deg, #1a3a6b, #0a1f3d); }
+.thumb-2 { background: linear-gradient(135deg, #1a4025, #0a2818); }
+.thumb-3 { background: linear-gradient(135deg, #3a1060, #1a0828); }
+
+.news-item-date {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.news-item-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--navy);
+  line-height: 1.25;
+  transition: color 0.2s;
+}
+
+.news-item-excerpt {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.see-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  text-decoration: none;
+  margin-top: 1.5rem;
+  transition: gap 0.2s;
+}
+.see-all-link:hover { gap: 14px; }
+
+/* CTA Sidebar */
+.cta-sidebar {
+  background: var(--navy);
+  padding: 2.5rem;
+  border-radius: 2px;
+  position: sticky;
+  top: 84px;
+}
+
+.cta-sidebar h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.cta-sidebar p {
+  font-size: 0.85rem;
+  color: var(--text-d);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+  font-weight: 300;
+}
+
+.cta-sidebar .btn-blue {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.cta-sidebar-photo {
+  width: 100%;
+  height: 200px;
+  margin-top: 1.75rem;
+  border-radius: 2px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a1628 0%, #1a3a6b 60%, #163aba 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.cta-sidebar-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,24,61,0.7), transparent);
+}
+
+.cta-photo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.06em;
+}
+
+/* ── VALORES ── */
+.valores-section {
+  background: var(--navy);
+  padding: 5rem var(--g);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.valores-left h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.95;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.valores-left h2 em {
+  color: var(--blue2);
+  font-style: normal;
+  display: block;
+}
+
+.valores-left p {
+  font-size: 0.9rem;
+  color: var(--text-d);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 380px;
+  margin-bottom: 2rem;
+}
+
+.valores-tags {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.valor-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.65);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.valor-tag:hover, .valor-tag.active {
+  border-color: var(--blue2);
+  color: var(--white);
+  background: rgba(30,79,216,0.2);
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.valor-card {
+  background: rgba(255,255,255,0.04);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  transition: background 0.2s;
+}
+.valor-card:hover { background: rgba(255,255,255,0.08); }
+
+.valor-icon {
+  width: 48px; height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(22,58,186,0.25);
+  border-radius: 2px;
+}
+
+.valor-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.valor-desc {
+  font-size: 0.78rem;
+  color: var(--text-d);
+  line-height: 1.5;
+}
+
+/* ── BANNER INSCRIPCIÓN ── */
+.inscripcion {
+  background: var(--blue);
+  padding: 4rem var(--g);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.inscripcion::before {
+  content: 'FRVT';
+  position: absolute;
+  right: -1rem; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.05);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.inscripcion h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.95;
+}
+
+.inscripcion p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  margin-top: 0.5rem;
+  font-weight: 300;
+}
+
+.inscripcion-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--blue);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.btn-white:hover { background: var(--off); }
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 24px;
+  border-radius: 2px;
+  border: 2px solid rgba(255,255,255,0.4);
+  transition: border-color 0.2s;
+}
+.btn-outline-white:hover { border-color: rgba(255,255,255,0.8); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy2);
+  padding: 4rem var(--g) 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+}
+
+.footer-brand h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+}
+
+.footer-brand .tagline {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.footer-brand .tagline em {
+  color: var(--blue2);
+  font-style: normal;
+}
+
+.footer-brand .contact {
+  font-size: 0.82rem;
+  color: var(--text-d);
+  line-height: 2;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.soc-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-d);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+.soc-btn:hover { border-color: var(--blue2); color: var(--white); }
+
+.footer-col h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue2);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.footer-col ul a {
+  text-decoration: none;
+  font-size: 0.83rem;
+  color: var(--text-d);
+  transition: color 0.2s;
+  font-weight: 300;
+}
+.footer-col ul a:hover { color: var(--white); }
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  margin-top: 3rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom span {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ── LOAD ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.6s ease both 0.2s; }
+.hero-title   { animation: fadeUp 0.7s ease both 0.35s; }
+.hero-body    { animation: fadeUp 0.7s ease both 0.5s; }
+.hero-btns    { animation: fadeUp 0.7s ease both 0.65s; }
+
+.panel-label  { animation: fadeUp 0.6s ease both 0.8s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-panel { min-height: 260px; }
+  .panel-civil { min-height: 100vh; }
+  .hero-overlay { top: 40%; }
+  .projects-layout { grid-template-columns: 1fr; }
+  .news-wrap { grid-template-columns: 1fr; }
+  footer { grid-template-columns: 1fr 1fr; }
+  .valores-section { grid-template-columns: 1fr; gap: 3rem; }
+  .quick-strip { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .valores-grid { grid-template-columns: 1fr 1fr; }
+  footer { grid-template-columns: 1fr; }
+  .quick-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy2); }
+::-webkit-scrollbar-thumb { background: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <a href="#" class="logo">
+    <svg class="logo-mark" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="44" height="44" fill="none"/>
+      <!-- UTN snowflake mark -->
+      <line x1="22" y1="4" x2="22" y2="40" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="4" y1="22" x2="40" y2="22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="7.51" y1="7.51" x2="36.49" y2="36.49" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="36.49" y1="7.51" x2="7.51" y2="36.49" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Arms ends -->
+      <circle cx="22" cy="4" r="2.5" fill="#163ABA"/>
+      <circle cx="22" cy="40" r="2.5" fill="#163ABA"/>
+      <circle cx="4" cy="22" r="2.5" fill="#163ABA"/>
+      <circle cx="40" cy="22" r="2.5" fill="#163ABA"/>
+      <circle cx="7.51" cy="7.51" r="2.5" fill="#163ABA"/>
+      <circle cx="36.49" cy="36.49" r="2.5" fill="#163ABA"/>
+      <circle cx="36.49" cy="7.51" r="2.5" fill="#163ABA"/>
+      <circle cx="7.51" cy="36.49" r="2.5" fill="#163ABA"/>
+      <circle cx="22" cy="22" r="4" fill="white"/>
+    </svg>
+    <div class="logo-divider"></div>
+    <div class="logo-text">
+      <strong>UTN FRVT</strong>
+      Facultad Regional<br>Venado Tuerto
+    </div>
+  </a>
+
+  <nav>
+    <a href="#">Institucional <span class="arr">▾</span></a>
+    <a href="#">Académico <span class="arr">▾</span></a>
+    <a href="#">Investigación <span class="arr">▾</span></a>
+    <a href="#">Extensión <span class="arr">▾</span></a>
+    <a href="#">Vinculación <span class="arr">▾</span></a>
+    <a href="#">Internacional <span class="arr">▾</span></a>
+    <a href="#">Noticias</a>
+  </nav>
+
+  <a href="#" class="nav-cta">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="1" stroke="white" stroke-width="1.5"/><path d="M4 7h6M7 4v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Campus Virtual
+  </a>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+
+  <!-- Panel 1 — Civil -->
+  <div class="hero-panel panel-civil">
+    <svg class="panel-illus" viewBox="0 0 400 600" fill="none">
+      <!-- Bridge silhouette -->
+      <path d="M20 480 Q200 200 380 480" stroke="white" stroke-width="2" fill="none"/>
+      <path d="M20 480 L380 480" stroke="white" stroke-width="1.5"/>
+      <line x1="200" y1="200" x2="200" y2="480" stroke="white" stroke-width="1.5"/>
+      <line x1="110" y1="340" x2="200" y2="200" stroke="white" stroke-width="1"/>
+      <line x1="290" y1="340" x2="200" y2="200" stroke="white" stroke-width="1"/>
+      <line x1="60" y1="412" x2="200" y2="200" stroke="white" stroke-width="0.8"/>
+      <line x1="340" y1="412" x2="200" y2="200" stroke="white" stroke-width="0.8"/>
+      <!-- Workers silhouettes -->
+      <ellipse cx="150" cy="465" rx="12" ry="15" fill="white" opacity="0.4"/>
+      <circle cx="150" cy="448" r="8" fill="white" opacity="0.4"/>
+      <ellipse cx="200" cy="468" rx="11" ry="12" fill="white" opacity="0.5"/>
+      <circle cx="200" cy="453" r="7" fill="white" opacity="0.5"/>
+      <!-- Hard hats -->
+      <path d="M143 443 Q150 436 157 443" stroke="#163ABA" stroke-width="3" fill="#163ABA"/>
+      <path d="M193 448 Q200 441 207 448" stroke="#00967A" stroke-width="3" fill="#00967A"/>
+    </svg>
+    <div class="panel-label">
+      <div class="panel-icon icon-civil">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M3 18L11 4L19 18H3Z" stroke="#163ABA" stroke-width="1.5" fill="none"/>
+          <path d="M7 18V13M11 18V10M15 18V13" stroke="white" stroke-width="1.2"/>
+          <path d="M3 13H19" stroke="#163ABA" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="panel-name">Ingeniería<br>Civil</div>
+      <div class="panel-desc">Diseñamos y construimos el futuro. Obras que transforman el territorio.</div>
+      <a href="#" class="panel-link">+ INFO →</a>
+    </div>
+  </div>
+
+  <!-- Panel 2 — Electromecánica -->
+  <div class="hero-panel panel-electro">
+    <svg class="panel-illus" viewBox="0 0 400 600" fill="none">
+      <!-- Gear machinery -->
+      <circle cx="160" cy="260" r="80" stroke="white" stroke-width="2" fill="none"/>
+      <circle cx="160" cy="260" r="55" stroke="white" stroke-width="1.2" fill="none"/>
+      <circle cx="160" cy="260" r="20" fill="white" opacity="0.2"/>
+      <!-- Gear teeth -->
+      <g opacity="0.6">
+        <rect x="152" y="170" width="16" height="24" rx="3" fill="white"/>
+        <rect x="152" y="342" width="16" height="24" rx="3" fill="white"/>
+        <rect x="70" y="252" width="24" height="16" rx="3" fill="white"/>
+        <rect x="242" y="252" width="24" height="16" rx="3" fill="white"/>
+        <rect x="100" y="193" width="16" height="22" rx="3" fill="white" transform="rotate(-45 108 204)"/>
+        <rect x="196" y="193" width="16" height="22" rx="3" fill="white" transform="rotate(45 204 204)"/>
+        <rect x="100" y="307" width="16" height="22" rx="3" fill="white" transform="rotate(45 108 318)"/>
+        <rect x="196" y="307" width="16" height="22" rx="3" fill="white" transform="rotate(-45 204 318)"/>
+      </g>
+      <!-- Small gear -->
+      <circle cx="280" cy="340" r="45" stroke="white" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <circle cx="280" cy="340" r="15" fill="white" opacity="0.15"/>
+      <!-- Spark -->
+      <path d="M240 160 L260 185 L248 185 L268 215" stroke="#00967A" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="panel-label">
+      <div class="panel-icon icon-electro">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <circle cx="11" cy="11" r="8" stroke="#00967A" stroke-width="1.5" fill="none"/>
+          <path d="M11 3L11 5M11 17L11 19M3 11L5 11M17 11L19 11" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="11" cy="11" r="3" fill="#00967A"/>
+          <path d="M9 11 L11 8 L13 11" fill="white"/>
+        </svg>
+      </div>
+      <div class="panel-name">Ingeniería<br>Electromecánica</div>
+      <div class="panel-desc">Energía, movimiento e innovación al servicio de la industria regional.</div>
+      <a href="#" class="panel-link">+ INFO →</a>
+    </div>
+  </div>
+
+  <!-- Panel 3 — Sistemas -->
+  <div class="hero-panel panel-sistemas">
+    <svg class="panel-illus" viewBox="0 0 400 600" fill="none">
+      <!-- Code / screens -->
+      <rect x="40" y="140" width="320" height="200" rx="6" stroke="white" stroke-width="1.5" fill="none"/>
+      <rect x="40" y="140" width="320" height="24" rx="6" fill="white" opacity="0.08"/>
+      <circle cx="60" cy="152" r="4" fill="#ef4444" opacity="0.8"/>
+      <circle cx="76" cy="152" r="4" fill="#f59e0b" opacity="0.8"/>
+      <circle cx="92" cy="152" r="4" fill="#22c55e" opacity="0.8"/>
+      <!-- Code lines -->
+      <rect x="60" y="180" width="60" height="6" rx="2" fill="#6A1B9A" opacity="0.8"/>
+      <rect x="128" y="180" width="100" height="6" rx="2" fill="white" opacity="0.35"/>
+      <rect x="60" y="198" width="20" height="6" rx="2" fill="#163ABA" opacity="0.8"/>
+      <rect x="88" y="198" width="80" height="6" rx="2" fill="white" opacity="0.25"/>
+      <rect x="76" y="216" width="120" height="6" rx="2" fill="white" opacity="0.2"/>
+      <rect x="60" y="234" width="40" height="6" rx="2" fill="#00967A" opacity="0.8"/>
+      <rect x="108" y="234" width="60" height="6" rx="2" fill="white" opacity="0.3"/>
+      <rect x="76" y="252" width="90" height="6" rx="2" fill="white" opacity="0.15"/>
+      <rect x="60" y="270" width="30" height="6" rx="2" fill="#6A1B9A" opacity="0.7"/>
+      <rect x="98" y="270" width="70" height="6" rx="2" fill="white" opacity="0.25"/>
+      <!-- Cursor blink -->
+      <rect x="60" y="306" width="2" height="16" fill="#163ABA" opacity="0.9">
+        <animate attributeName="opacity" values="0.9;0;0.9" dur="1.2s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Student silhouette -->
+      <ellipse cx="280" cy="440" rx="22" ry="30" fill="white" opacity="0.3"/>
+      <circle cx="280" cy="405" r="16" fill="white" opacity="0.35"/>
+      <ellipse cx="230" cy="455" rx="18" ry="25" fill="white" opacity="0.25"/>
+      <circle cx="230" cy="424" r="13" fill="white" opacity="0.3"/>
+    </svg>
+    <div class="panel-label">
+      <div class="panel-icon icon-sis">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="4" width="18" height="14" rx="2" stroke="#6A1B9A" stroke-width="1.5" fill="none"/>
+          <path d="M7 9L10 12L7 15" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 15H15" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="panel-name">Ingeniería en<br>Sistemas de Info.</div>
+      <div class="panel-desc">Desarrollamos soluciones de software para un mundo en constante evolución digital.</div>
+      <a href="#" class="panel-link">+ INFO →</a>
+    </div>
+  </div>
+
+  <!-- Hero Overlay -->
+  <div class="hero-overlay">
+    <p class="hero-eyebrow">Facultad Regional Venado Tuerto</p>
+    <h1 class="hero-title">
+      Ingeniería
+      <span class="accent">con impacto</span>
+      real
+    </h1>
+    <p class="hero-body">Formamos profesionales para transformar ideas en soluciones que mejoran la vida de las personas y el desarrollo de la sociedad.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-blue">Conocé nuestra facultad →</a>
+      <a href="#" class="btn-ghost">Ver proyectos →</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <div class="scroll-chevron">↓</div>
+    Scroll
+  </div>
+
+</section>
+
+<!-- ── QUICK STRIP ── -->
+<div class="quick-strip">
+  <a href="#" class="quick-item">
+    <div class="quick-icon">🎓</div>
+    <div class="quick-label">Estudiantes</div>
+    <div class="quick-sub">Información, trámites,<br>horarios y más.</div>
+  </a>
+  <a href="#" class="quick-item">
+    <div class="quick-icon">🧑‍🏫</div>
+    <div class="quick-label">Docentes</div>
+    <div class="quick-sub">Recursos y herramientas<br>para la enseñanza.</div>
+  </a>
+  <a href="#" class="quick-item">
+    <div class="quick-icon">💼</div>
+    <div class="quick-label">Graduados</div>
+    <div class="quick-sub">Beneficios, bolsa de trabajo<br>y comunidad.</div>
+  </a>
+  <a href="#" class="quick-item">
+    <div class="quick-icon">🏭</div>
+    <div class="quick-label">Empresas</div>
+    <div class="quick-sub">Vinculación, prácticas<br>y servicios tecnológicos.</div>
+  </a>
+  <a href="#" class="quick-item">
+    <div class="quick-icon">📅</div>
+    <div class="quick-label">Calendario<br>Académico</div>
+    <div class="quick-sub">Fechas importantes<br>y actividades.</div>
+  </a>
+  <a href="#" class="quick-item">
+    <div class="quick-icon">📚</div>
+    <div class="quick-label">Biblioteca</div>
+    <div class="quick-sub">Catálogo, servicios<br>y recursos digitales.</div>
+  </a>
+</div>
+
+<!-- ── PROYECTOS ── -->
+<section class="projects-section">
+  <p class="section-label">Investigación & Extensión</p>
+  <h2 class="section-title">Proyectos destacados</h2>
+  <p class="section-sub">Desarrollamos proyectos de investigación y extensión que generan impacto real en el territorio.</p>
+
+  <div class="projects-layout">
+    <div class="project-intro">
+      <div>
+        <h3>Pensar.<br>Diseñar.<br>Construir.</h3>
+        <p>Nuestros equipos de investigación trabajan sobre problemáticas reales del sur de Santa Fe: desde innovación tecnológica hasta sustentabilidad ambiental y desarrollo urbano.</p>
+      </div>
+      <a href="#" class="see-all">Ver todos los proyectos →</a>
+    </div>
+
+    <div class="projects-grid">
+      <a href="#" class="proj-card">
+        <div class="proj-img proj-img-drone">
+          <svg class="proj-svg" viewBox="0 0 200 140" fill="none">
+            <circle cx="100" cy="70" r="18" stroke="white" stroke-width="1.5"/>
+            <circle cx="100" cy="70" r="8" fill="white" opacity="0.3"/>
+            <line x1="100" y1="70" x2="50" y2="35" stroke="white" stroke-width="1.2"/>
+            <line x1="100" y1="70" x2="150" y2="35" stroke="white" stroke-width="1.2"/>
+            <line x1="100" y1="70" x2="50" y2="105" stroke="white" stroke-width="1.2"/>
+            <line x1="100" y1="70" x2="150" y2="105" stroke="white" stroke-width="1.2"/>
+            <ellipse cx="50" cy="35" rx="18" ry="6" stroke="white" stroke-width="1.2"/>
+            <ellipse cx="150" cy="35" rx="18" ry="6" stroke="white" stroke-width="1.2"/>
+            <ellipse cx="50" cy="105" rx="18" ry="6" stroke="white" stroke-width="1.2"/>
+            <ellipse cx="150" cy="105" rx="18" ry="6" stroke="white" stroke-width="1.2"/>
+          </svg>
+          <span class="proj-tag">Civil · Drones</span>
+        </div>
+        <div class="proj-name">Monitoreo de Infraestructuras</div>
+        <div class="proj-desc">Uso de drones y fotogrametría aplicada a obras civiles y relevamiento territorial.</div>
+      </a>
+
+      <a href="#" class="proj-card">
+        <div class="proj-img proj-img-mec">
+          <svg class="proj-svg" viewBox="0 0 200 140" fill="none">
+            <rect x="40" y="60" width="120" height="50" rx="4" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M60 60 L60 40 L80 40" stroke="white" stroke-width="1.2" fill="none"/>
+            <path d="M140 60 L140 40 L120 40" stroke="white" stroke-width="1.2" fill="none"/>
+            <circle cx="80" cy="110" r="12" stroke="white" stroke-width="1.2" fill="none"/>
+            <circle cx="120" cy="110" r="12" stroke="white" stroke-width="1.2" fill="none"/>
+            <path d="M80 98 L80 40" stroke="white" stroke-width="0.8" stroke-dasharray="4 3"/>
+            <path d="M120 98 L120 40" stroke="white" stroke-width="0.8" stroke-dasharray="4 3"/>
+            <!-- Lightning -->
+            <path d="M95 75 L105 68 L101 80 L111 73" stroke="#00967A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="proj-tag">Electromec. · Energía</span>
+        </div>
+        <div class="proj-name">Eficiencia Energética Industrial</div>
+        <div class="proj-desc">Desarrollo de sistemas para el control y optimización de procesos productivos.</div>
+      </a>
+
+      <a href="#" class="proj-card">
+        <div class="proj-img proj-img-ai">
+          <svg class="proj-svg" viewBox="0 0 200 140" fill="none">
+            <circle cx="100" cy="70" r="25" stroke="white" stroke-width="1.5" fill="none"/>
+            <circle cx="100" cy="70" r="10" stroke="white" stroke-width="1" fill="none"/>
+            <circle cx="100" cy="70" r="3" fill="white" opacity="0.6"/>
+            <circle cx="40" cy="40" r="8" stroke="white" stroke-width="1.2" fill="none"/>
+            <circle cx="160" cy="40" r="8" stroke="white" stroke-width="1.2" fill="none"/>
+            <circle cx="40" cy="100" r="8" stroke="white" stroke-width="1.2" fill="none"/>
+            <circle cx="160" cy="100" r="8" stroke="white" stroke-width="1.2" fill="none"/>
+            <line x1="48" y1="44" x2="77" y2="57" stroke="white" stroke-width="0.8" opacity="0.6"/>
+            <line x1="152" y1="44" x2="123" y2="57" stroke="white" stroke-width="0.8" opacity="0.6"/>
+            <line x1="48" y1="96" x2="77" y2="83" stroke="white" stroke-width="0.8" opacity="0.6"/>
+            <line x1="152" y1="96" x2="123" y2="83" stroke="white" stroke-width="0.8" opacity="0.6"/>
+            <!-- Nodes glow -->
+            <circle cx="40" cy="40" r="3" fill="#6A1B9A" opacity="0.9"/>
+            <circle cx="160" cy="40" r="3" fill="#163ABA" opacity="0.9"/>
+            <circle cx="40" cy="100" r="3" fill="#163ABA" opacity="0.9"/>
+            <circle cx="160" cy="100" r="3" fill="#6A1B9A" opacity="0.9"/>
+          </svg>
+          <span class="proj-tag">Sistemas · IA</span>
+        </div>
+        <div class="proj-name">Desarrollo de Software e IA</div>
+        <div class="proj-desc">Soluciones a medida para mejorar procesos y servicios en empresas regionales.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── NOTICIAS + CTA ── -->
+<div class="news-wrap">
+  <div>
+    <p class="section-label">Últimas noticias</p>
+    <h2 class="section-title" style="margin-bottom:0.25rem">Comunidad<br>en movimiento</h2>
+    <p class="section-sub" style="margin-top:0.5rem;margin-bottom:2rem">Lo que está pasando en UTN FRVT.</p>
+
+    <div class="news-list">
+      <a href="#" class="news-item">
+        <div class="news-thumb thumb-1"></div>
+        <div>
+          <div class="news-item-date">15 May 2026 · Innovación</div>
+          <div class="news-item-title">SkySense entre los 5 mejores proyectos del país — Premios ILAN UTN 2026</div>
+          <div class="news-item-excerpt">El desarrollo aeroespacial íntegramente estudiantil compite a nivel nacional.</div>
+        </div>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-thumb thumb-2"></div>
+        <div>
+          <div class="news-item-date">08 May 2026 · Infraestructura</div>
+          <div class="news-item-title">Nuevo laboratorio de informática de última generación en FRVT</div>
+          <div class="news-item-excerpt">40 estaciones con hardware renovado y acceso a plataformas de simulación industrial.</div>
+        </div>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-thumb thumb-3"></div>
+        <div>
+          <div class="news-item-date">30 Abr 2026 · Vinculación</div>
+          <div class="news-item-title">XII Encuentro Universidad–Región afianza lazos con municipios del sur santafecino</div>
+          <div class="news-item-excerpt">Referentes de 20 comunas y municipios presentaron proyectos conjuntos.</div>
+        </div>
+      </a>
+    </div>
+
+    <a href="#" class="see-all-link">Ver todas las noticias →</a>
+  </div>
+
+  <!-- Sidebar CTA -->
+  <div class="cta-sidebar">
+    <h3>¿Querés ser parte?</h3>
+    <p>Enterate de nuestras carreras, actividades y oportunidades. Inscripción 2026 abierta.</p>
+    <a href="#" class="btn-blue" style="border-radius:2px">Comenzá tu camino →</a>
+    <a href="#" class="btn-ghost" style="width:100%;justify-content:center;border-radius:2px">Ver carreras disponibles</a>
+
+    <div class="cta-sidebar-photo">
+      <svg style="position:absolute;inset:0;opacity:0.4" viewBox="0 0 380 200" fill="none">
+        <circle cx="190" cy="80" r="60" stroke="white" stroke-width="1"/>
+        <line x1="190" y1="20" x2="190" y2="0" stroke="white" stroke-width="0.8"/>
+        <line x1="190" y1="140" x2="190" y2="160" stroke="white" stroke-width="0.8"/>
+        <line x1="130" y1="80" x2="110" y2="80" stroke="white" stroke-width="0.8"/>
+        <line x1="250" y1="80" x2="270" y2="80" stroke="white" stroke-width="0.8"/>
+        <circle cx="190" cy="80" r="20" fill="white" opacity="0.1"/>
+        <circle cx="290" cy="130" r="35" stroke="white" stroke-width="0.8" fill="none"/>
+        <circle cx="90" cy="130" r="28" stroke="white" stroke-width="0.8" fill="none"/>
+      </svg>
+      <div class="cta-photo-text">Somos UTN FRVT.<br>Somos impacto real.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VALORES ── -->
+<section class="valores-section">
+  <div class="valores-left">
+    <h2>
+      Tu futuro.
+      <em>Nuestra misión.</em>
+    </h2>
+    <p>En la UTN FRVT formamos profesionales comprometidos con el desarrollo sostenible y la transformación del mundo. Nuestros valores guían cada acción.</p>
+    <div class="valores-tags">
+      <div class="valor-tag active">Compromiso</div>
+      <div class="valor-tag">Innovación</div>
+      <div class="valor-tag">Integridad</div>
+      <div class="valor-tag">Sostenibilidad</div>
+      <div class="valor-tag">Excelencia</div>
+    </div>
+  </div>
+
+  <div class="valores-grid">
+    <div class="valor-card">
+      <div class="valor-icon">💡</div>
+      <div class="valor-name">Pensar</div>
+      <div class="valor-desc">Análisis crítico y creatividad para abordar problemas complejos.</div>
+    </div>
+    <div class="valor-card">
+      <div class="valor-icon">⚙️</div>
+      <div class="valor-name">Diseñar</div>
+      <div class="valor-desc">Soluciones técnicas precisas y orientadas al impacto social.</div>
+    </div>
+    <div class="valor-card">
+      <div class="valor-icon">🏗️</div>
+      <div class="valor-name">Construir</div>
+      <div class="valor-desc">Ejecución de proyectos que transforman el entorno regional.</div>
+    </div>
+    <div class="valor-card">
+      <div class="valor-icon">🌱</div>
+      <div class="valor-name">Sustentabilidad</div>
+      <div class="valor-desc">Comprometidos con la Agenda 2030 y el cuidado ambiental.</div>
+    </div>
+    <div class="valor-card">
+      <div class="valor-icon">🤝</div>
+      <div class="valor-name">Comunidad</div>
+      <div class="valor-desc">Vinculación activa con municipios, empresas y organizaciones.</div>
+    </div>
+    <div class="valor-card">
+      <div class="valor-icon">🔬</div>
+      <div class="valor-name">I+D+I</div>
+      <div class="valor-desc">Investigación aplicada con enfoque territorial y productivo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSCRIPCIÓN BANNER ── -->
+<div class="inscripcion">
+  <div>
+    <h2>Ingresá a la UTN FRVT<br>en 2026</h2>
+    <p>Ruta Nacional 8 km 372 · Venado Tuerto, Santa Fe · (03462) 425928 / 425570 · info@frvt.utn.edu.ar</p>
+  </div>
+  <div class="inscripcion-btns">
+    <a href="#" class="btn-white">Comenzá tu camino →</a>
+    <a href="#" class="btn-outline-white">Consultar requisitos</a>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">
+    <div class="tagline">Tu futuro.<br><em>Nuestra misión.</em></div>
+    <div class="contact">
+      📍 Ruta Nacional 8 km 372 · Venado Tuerto, Santa Fe<br>
+      📞 (03462) 425928 / 425570<br>
+      ✉ info@frvt.utn.edu.ar
+    </div>
+    <div class="footer-socials">
+      <div class="soc-btn">ig</div>
+      <div class="soc-btn">in</div>
+      <div class="soc-btn">yt</div>
+      <div class="soc-btn">fb</div>
+    </div>
+  </div>
+
+  <div class="footer-col">
+    <h4>Académico</h4>
+    <ul>
+      <li><a href="#">Ingenierías</a></li>
+      <li><a href="#">Tecnicaturas</a></li>
+      <li><a href="#">Licenciaturas</a></li>
+      <li><a href="#">Posgrados</a></li>
+      <li><a href="#">Campus Virtual</a></li>
+      <li><a href="#">Calendario Académico</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Institucional</h4>
+    <ul>
+      <li><a href="#">Historia FRVT</a></li>
+      <li><a href="#">Autoridades</a></li>
+      <li><a href="#">Secretarías</a></li>
+      <li><a href="#">Video Institucional</a></li>
+      <li><a href="#">UTN en el País</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Autogestión</h4>
+    <ul>
+      <li><a href="#">Alumnos</a></li>
+      <li><a href="#">Docentes</a></li>
+      <li><a href="#">Biblioteca Libertad</a></li>
+      <li><a href="#">Becas</a></li>
+      <li><a href="#">Plan de Emergencias</a></li>
+      <li><a href="#">Webmail UTN</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 UTN FRVT · Universidad Tecnológica Nacional · Facultad Regional Venado Tuerto</span>
+    <span>Propuesta de rediseño web institucional</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.valor-tag').forEach(tag => {
+  tag.addEventListener('click', function() {
+    document.querySelectorAll('.valor-tag').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Nav scroll highlight
+const header = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  header.style.boxShadow = window.scrollY > 60
+    ? '0 4px 40px rgba(0,0,0,0.4)'
+    : 'none';
+});
+
+// Panel hover effect
+document.querySelectorAll('.hero-panel').forEach(panel => {
+  panel.addEventListener('mouseenter', function() {
+    document.querySelectorAll('.hero-panel').forEach(p => {
+      p.style.opacity = p === this ? '1' : '0.65';
+      p.style.transition = 'opacity 0.4s';
+    });
+  });
+  panel.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.hero-panel').forEach(p => p.style.opacity = '1');
+  });
+});
+</script>
+
+</body>
+</html>
